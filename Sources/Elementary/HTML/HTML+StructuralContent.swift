@@ -1,3 +1,5 @@
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 extension Never: HTML {}
 
 extension Optional: HTML where Wrapped: HTML {}
@@ -25,13 +27,13 @@ extension _TupleContent5: HTML where V0: HTML, V1: HTML, V2: HTML, V3: HTML, V4:
 extension _TupleContent6: HTML where V0: HTML, V1: HTML, V2: HTML, V3: HTML, V4: HTML, V5: HTML {}
 
 #if !hasFeature(Embedded)
-@_unavailableInEmbedded
-extension AsyncContent: HTML where Content: HTML {}
+    @_unavailableInEmbedded
+    extension AsyncContent: HTML where Content: HTML {}
 
-extension AsyncForEach: HTML where Content: HTML {}
+    extension AsyncForEach: HTML where Content: HTML {}
 
-extension _ModifiedTaskLocal: HTML where Content: HTML {}
+    extension _ModifiedTaskLocal: HTML where Content: HTML {}
 
-@available(iOS 17, *)
-extension _TupleContent: HTML where repeat each Child: HTML {}
+    @available(iOS 17, *)
+    extension _TupleContent: HTML where repeat each Child: HTML {}
 #endif

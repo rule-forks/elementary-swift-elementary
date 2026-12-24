@@ -1,3 +1,5 @@
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 extension Never: SVGContent {}
 
 extension Optional: SVGContent where Wrapped: SVGContent {
@@ -5,7 +7,7 @@ extension Optional: SVGContent where Wrapped: SVGContent {
     public var _isKnownEmpty: Bool {
         switch self {
         case .none: true
-        case let .some(content): content._isKnownEmpty
+        case .some(let content): content._isKnownEmpty
         }
     }
 }
@@ -30,8 +32,8 @@ extension _ConditionalContent: SVGContent where TrueContent: SVGContent, FalseCo
     @inlinable
     public var _isKnownEmpty: Bool {
         switch value {
-        case let .trueContent(content): content._isKnownEmpty
-        case let .falseContent(content): content._isKnownEmpty
+        case .trueContent(let content): content._isKnownEmpty
+        case .falseContent(let content): content._isKnownEmpty
         }
     }
 }
@@ -52,10 +54,10 @@ extension _TupleContent5: SVGContent where V0: SVGContent, V1: SVGContent, V2: S
 extension _TupleContent6: SVGContent where V0: SVGContent, V1: SVGContent, V2: SVGContent, V3: SVGContent, V4: SVGContent, V5: SVGContent {}
 
 #if !hasFeature(Embedded)
-extension AsyncContent: SVGContent where Content: SVGContent {}
+    extension AsyncContent: SVGContent where Content: SVGContent {}
 
-extension AsyncForEach: SVGContent where Content: SVGContent {}
+    extension AsyncForEach: SVGContent where Content: SVGContent {}
 
-@available(iOS 17, *)
-extension _TupleContent: SVGContent where repeat each Child: SVGContent {}
+    @available(iOS 17, *)
+    extension _TupleContent: SVGContent where repeat each Child: SVGContent {}
 #endif

@@ -1,3 +1,5 @@
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 public struct _AttributedContent<Content: MarkupContent>: MarkupContent {
     public typealias Body = Never
     public typealias Tag = Content.Tag
@@ -38,72 +40,39 @@ public protocol _Attributed {
     var _attributes: _AttributeStorage { get set }
 }
 
-public extension MarkupContent where Self: _Attributed {
-    /// Adds the specified attribute to the element.
-    /// - Parameters:
-    ///   - attribute: The attribute to add to the element.
-    ///   - condition: If set to false, the attribute will not be added.
-    /// - Returns: A new element with the specified attribute added.
+extension MarkupContent where Self: _Attributed {
     @inlinable
-    consuming func attributes(_ attribute: MarkupAttribute<Tag>, when condition: Bool = true) -> Self {
+    public consuming func attributes(_ attribute: MarkupAttribute<Tag>, when condition: Bool = true) -> Self {
         if condition { _attributes.append(_AttributeStorage(attribute)) }
         return self
     }
 
-    /// Adds the specified attributes to the element.
-    /// - Parameters:
-    ///   - attributes: The attributes to add to the element.
-    ///   - condition: If set to false, the attributes will not be added.
-    /// - Returns: A new element with the specified attributes added.
     @inlinable
-    consuming func attributes(_ attributes: MarkupAttribute<Tag>..., when condition: Bool = true) -> Self {
+    public consuming func attributes(_ attributes: MarkupAttribute<Tag>..., when condition: Bool = true) -> Self {
         self.attributes(contentsOf: attributes, when: condition)
     }
 
-    /// Adds the specified attributes to the element.
-    /// - Parameters:
-    ///   - attributes: The attributes to add to the element as an array.
-    ///   - condition: If set to false, the attributes will not be added.
-    /// - Returns: A new element with the specified attributes added.
     @inlinable
-    consuming func attributes(contentsOf attributes: [MarkupAttribute<Tag>], when condition: Bool = true) -> Self {
+    public consuming func attributes(contentsOf attributes: [MarkupAttribute<Tag>], when condition: Bool = true) -> Self {
         if condition { _attributes.append(_AttributeStorage(attributes)) }
         return self
     }
 }
 
-public extension MarkupContent where Tag: MarkupTrait.AllowsAttributes {
-    /// Adds the specified attribute to the element.
-    /// - Parameters:
-    ///   - attribute: The attribute to add to the element.
-    ///   - condition: If set to false, the attribute will not be added.
-    /// - Returns: A new element with the specified attribute added.
+extension MarkupContent where Tag: MarkupTrait.AllowsAttributes {
     @inlinable @_disfavoredOverload
-    consuming func attributes(_ attribute: MarkupAttribute<Tag>, when condition: Bool = true) -> _AttributedContent<Self> {
-        if condition {
-            return _AttributedContent(content: self, attribute: attribute)
-        } else {
-            return _AttributedContent(content: self)
-        }
+    public consuming func attributes(_ attribute: MarkupAttribute<Tag>, when condition: Bool = true) -> _AttributedContent<Self> {
+        guard condition else { return _AttributedContent(content: self) }
+        return _AttributedContent(content: self, attribute: attribute)
     }
 
-    /// Adds the specified attributes to the element.
-    /// - Parameters:
-    ///   - attributes: The attributes to add to the element.
-    ///   - condition: If set to false, the attributes will not be added.
-    /// - Returns: A new element with the specified attributes added.
     @inlinable @_disfavoredOverload
-    consuming func attributes(_ attributes: MarkupAttribute<Tag>..., when condition: Bool = true) -> _AttributedContent<Self> {
+    public consuming func attributes(_ attributes: MarkupAttribute<Tag>..., when condition: Bool = true) -> _AttributedContent<Self> {
         _AttributedContent(content: self, attributes: condition ? attributes : [])
     }
 
-    /// Adds the specified attributes to the element.
-    /// - Parameters:
-    ///   - attributes: The attributes to add to the element as an array.
-    ///   - condition: If set to false, the attributes will not be added.
-    /// - Returns: A new element with the specified attributes added.
     @inlinable @_disfavoredOverload
-    consuming func attributes(contentsOf attributes: [MarkupAttribute<Tag>], when condition: Bool = true) -> _AttributedContent<Self> {
+    public consuming func attributes(contentsOf attributes: [MarkupAttribute<Tag>], when condition: Bool = true) -> _AttributedContent<Self> {
         _AttributedContent(content: self, attributes: condition ? attributes : [])
     }
 }

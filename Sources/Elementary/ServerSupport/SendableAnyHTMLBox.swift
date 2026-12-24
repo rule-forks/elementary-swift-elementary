@@ -1,35 +1,33 @@
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 #if !hasFeature(Embedded)
-/// A wrapper around an `any HTML` value that can be safely sent once.
-///
-/// Note: For non-sendable values, this will only allow the value to be taken only once.
-/// Sendable values can safely be taken multiple times.
+    import Ownership
 
-@available(iOS 18, *)
-public struct _SendableAnyHTMLBox: Sendable {
-    var storage: Storage
+    @available(iOS 18, *)
+    public struct _SendableAnyHTMLBox: Sendable {
+        var storage: Storage
 
-    enum Storage {
-        case sendable(any HTML & Sendable)
-        // NOTE: protocol can be removed when macOS 15 is the minimum
-        case sendOnceBox(any SendOnceBoxing<any HTML>)
-    }
+        enum Storage {
+            case sendable(any HTML & Sendable)
+            case once(Ownership.Slot<any HTML>)
+        }
 
-    public init(_ html: any HTML & Sendable) {
-        storage = .sendable(html)
-    }
+        public init(_ html: any HTML & Sendable) {
+            storage = .sendable(html)
+        }
 
-    @available(macOS 15, *)
-    public init(_ html: sending any HTML) {
-        storage = .sendOnceBox(SendOnceBox(html))
-    }
+        @available(macOS 15, *)
+        public init(_ html: sending any HTML) {
+            storage = .once(Ownership.Slot(html))
+        }
 
-    public consuming func tryTake() -> sending (any HTML)? {
-        switch storage {
-        case let .sendable(html):
-            return html
-        case let .sendOnceBox(box):
-            return box.tryTake()
+        public consuming func tryTake() -> sending (any HTML)? {
+            switch storage {
+            case .sendable(let html):
+                return html
+            case .once(let slot):
+                return slot.take()
+            }
         }
     }
-}
 #endif

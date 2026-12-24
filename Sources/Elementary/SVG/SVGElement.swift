@@ -1,34 +1,30 @@
-/// An SVG element that can contain SVG content.
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 public struct SVGElement<Tag: SVGTagDefinition, Content: SVGContent>: _Attributed, SVGContent {
     public typealias Body = Never
 
     public var _attributes: _AttributeStorage
 
-    /// The content of the element.
     public var content: Content
 
-    /// Creates a new SVG element with the specified content.
     @inlinable
     public init(@ContentBuilder content: () -> Content) {
         self._attributes = .init()
         self.content = content()
     }
 
-    /// Creates a new SVG element with the specified attribute and content.
     @inlinable
     public init(_ attribute: SVGAttribute<Tag>, @ContentBuilder content: () -> Content) {
         self._attributes = .init(attribute)
         self.content = content()
     }
 
-    /// Creates a new SVG element with the specified attributes and content.
     @inlinable
     public init(_ attributes: SVGAttribute<Tag>..., @ContentBuilder content: () -> Content) {
         self._attributes = .init(attributes)
         self.content = content()
     }
 
-    /// Creates a new SVG element with the specified attributes and content.
     @inlinable
     public init(attributes: [SVGAttribute<Tag>], @ContentBuilder content: () -> Content) {
         self._attributes = .init(attributes)
@@ -36,31 +32,27 @@ public struct SVGElement<Tag: SVGTagDefinition, Content: SVGContent>: _Attribute
     }
 }
 
-public extension SVGElement where Content == EmptyContent {
-    /// Creates a new empty SVG element.
+extension SVGElement where Content == EmptyContent {
     @inlinable
-    init() {
+    public init() {
         self._attributes = .init()
         self.content = EmptyContent()
     }
 
-    /// Creates a new empty SVG element with the specified attribute.
     @inlinable
-    init(_ attribute: SVGAttribute<Tag>) {
+    public init(_ attribute: SVGAttribute<Tag>) {
         self._attributes = .init(attribute)
         self.content = EmptyContent()
     }
 
-    /// Creates a new empty SVG element with the specified attributes.
     @inlinable
-    init(_ attributes: SVGAttribute<Tag>...) {
+    public init(_ attributes: SVGAttribute<Tag>...) {
         self._attributes = .init(attributes)
         self.content = EmptyContent()
     }
 
-    /// Creates a new empty SVG element with the specified attributes.
     @inlinable
-    init(attributes: [SVGAttribute<Tag>]) {
+    public init(attributes: [SVGAttribute<Tag>]) {
         self._attributes = .init(attributes)
         self.content = EmptyContent()
     }

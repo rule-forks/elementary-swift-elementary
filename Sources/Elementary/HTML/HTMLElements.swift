@@ -1,5 +1,5 @@
-// https://www.w3schools.com/TAGS/ref_byfunc.asp
-// Basic
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 public typealias html<Content: HTML> = HTMLElement<HTMLTag.html, Content>
 public typealias head<Content: HTML> = HTMLElement<HTMLTag.head, Content>
 public typealias title<Content: HTML> = HTMLElement<HTMLTag.title, Content>
@@ -14,7 +14,6 @@ public typealias p<Content: HTML> = HTMLElement<HTMLTag.p, Content>
 public typealias br = HTMLVoidElement<HTMLTag.br>
 public typealias hr = HTMLVoidElement<HTMLTag.hr>
 
-// Formatting
 public typealias abbr<Content: HTML> = HTMLElement<HTMLTag.abbr, Content>
 public typealias address<Content: HTML> = HTMLElement<HTMLTag.address, Content>
 public typealias b<Content: HTML> = HTMLElement<HTMLTag.b, Content>
@@ -49,7 +48,6 @@ public typealias time<Content: HTML> = HTMLElement<HTMLTag.time, Content>
 public typealias u<Content: HTML> = HTMLElement<HTMLTag.u, Content>
 public typealias wbr = HTMLVoidElement<HTMLTag.wbr>
 
-// Forms and Input
 public typealias form<Content: HTML> = HTMLElement<HTMLTag.form, Content>
 public typealias input = HTMLVoidElement<HTMLTag.input>
 public typealias textarea<Content: HTML> = HTMLElement<HTMLTag.textarea, Content>
@@ -63,10 +61,8 @@ public typealias legend<Content: HTML> = HTMLElement<HTMLTag.legend, Content>
 public typealias datalist<Content: HTML> = HTMLElement<HTMLTag.datalist, Content>
 public typealias output<Content: HTML> = HTMLElement<HTMLTag.output, Content>
 
-// Frames
 public typealias iframe<Content: HTML> = HTMLElement<HTMLTag.iframe, Content>
 
-// Images
 public typealias img = HTMLVoidElement<HTMLTag.img>
 public typealias map<Content: HTML> = HTMLElement<HTMLTag.map, Content>
 public typealias area = HTMLVoidElement<HTMLTag.area>
@@ -77,18 +73,15 @@ public typealias picture<Content: HTML> = HTMLElement<HTMLTag.picture, Content>
 @available(*, deprecated, message: "Use SVG.svg instead. This type will be removed in a future release.")
 public typealias svg<Content: HTML> = HTMLElement<HTMLTag.svg, Content>
 
-// Audio / Video
 public typealias audio<Content: HTML> = HTMLElement<HTMLTag.audio, Content>
 public typealias source = HTMLVoidElement<HTMLTag.source>
 public typealias track = HTMLVoidElement<HTMLTag.track>
 public typealias video<Content: HTML> = HTMLElement<HTMLTag.video, Content>
 
-// Links
 public typealias a<Content: HTML> = HTMLElement<HTMLTag.a, Content>
 public typealias link = HTMLVoidElement<HTMLTag.link>
 public typealias nav<Content: HTML> = HTMLElement<HTMLTag.nav, Content>
 
-// Lists
 public typealias menu<Content: HTML> = HTMLElement<HTMLTag.menu, Content>
 public typealias ul<Content: HTML> = HTMLElement<HTMLTag.ul, Content>
 public typealias ol<Content: HTML> = HTMLElement<HTMLTag.ol, Content>
@@ -97,7 +90,6 @@ public typealias dl<Content: HTML> = HTMLElement<HTMLTag.dl, Content>
 public typealias dt<Content: HTML> = HTMLElement<HTMLTag.dt, Content>
 public typealias dd<Content: HTML> = HTMLElement<HTMLTag.dd, Content>
 
-// Tables
 public typealias table<Content: HTML> = HTMLElement<HTMLTag.table, Content>
 public typealias caption<Content: HTML> = HTMLElement<HTMLTag.caption, Content>
 public typealias th<Content: HTML> = HTMLElement<HTMLTag.th, Content>
@@ -109,7 +101,6 @@ public typealias tfoot<Content: HTML> = HTMLElement<HTMLTag.tfoot, Content>
 public typealias col = HTMLVoidElement<HTMLTag.col>
 public typealias colgroup<Content: HTML> = HTMLElement<HTMLTag.colgroup, Content>
 
-// Styles and Semantics
 public typealias style<Content: HTML> = HTMLElement<HTMLTag.style, Content>
 public typealias div<Content: HTML> = HTMLElement<HTMLTag.div, Content>
 public typealias span<Content: HTML> = HTMLElement<HTMLTag.span, Content>
@@ -125,11 +116,9 @@ public typealias dialog<Content: HTML> = HTMLElement<HTMLTag.dialog, Content>
 public typealias summary<Content: HTML> = HTMLElement<HTMLTag.summary, Content>
 public typealias data<Content: HTML> = HTMLElement<HTMLTag.data, Content>
 
-// Meta Info
 public typealias meta = HTMLVoidElement<HTMLTag.meta>
 public typealias base = HTMLVoidElement<HTMLTag.base>
 
-// Programming
 public typealias script<Content: HTML> = HTMLElement<HTMLTag.script, Content>
 public typealias noscript<Content: HTML> = HTMLElement<HTMLTag.noscript, Content>
 public typealias embed = HTMLVoidElement<HTMLTag.embed>

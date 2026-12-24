@@ -1,13 +1,13 @@
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.Global {
-    static func on(_ event: HTMLAttributeValue.MouseEvent, _ script: String) -> Self { .init(on: event, script: script) }
-    static func on(_ event: HTMLAttributeValue.FormEvent, _ script: String) -> Self { .init(on: event, script: script) }
-    static func on(_ event: HTMLAttributeValue.KeyboardEvent, _ script: String) -> Self { .init(on: event, script: script) }
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.Global {
+    public static func on(_ event: HTMLAttributeValue.MouseEvent, _ script: String) -> Self { .init(on: event, script: script) }
+    public static func on(_ event: HTMLAttributeValue.FormEvent, _ script: String) -> Self { .init(on: event, script: script) }
+    public static func on(_ event: HTMLAttributeValue.KeyboardEvent, _ script: String) -> Self { .init(on: event, script: script) }
 }
 
-// TODO: window events, drag events, media events (more scoped)
-
-public extension HTMLAttributeValue {
-    struct MouseEvent: HTMLEventName {
+extension HTMLAttributeValue {
+    public struct MouseEvent: HTMLEventName {
         public var rawValue: String
         public init(rawValue: String) {
             self.rawValue = rawValue
@@ -23,7 +23,7 @@ public extension HTMLAttributeValue {
         public static var wheel: Self { .init(rawValue: "wheel") }
     }
 
-    struct KeyboardEvent: HTMLEventName {
+    public struct KeyboardEvent: HTMLEventName {
         public var rawValue: String
         public init(rawValue: String) {
             self.rawValue = rawValue
@@ -34,7 +34,7 @@ public extension HTMLAttributeValue {
         public static var keyup: Self { .init(rawValue: "keyup") }
     }
 
-    struct FormEvent: HTMLEventName {
+    public struct FormEvent: HTMLEventName {
         public var rawValue: String
         public init(rawValue: String) {
             self.rawValue = rawValue

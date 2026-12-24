@@ -1,6 +1,7 @@
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 extension _StoredAttribute {
 
-    /// Returns style key-value pairs if this is a style attribute, or `nil` otherwise.
     @inlinable
     public var _styleKeyValuePairs: _StyleKeyValuePairs? {
         switch _value {
@@ -13,7 +14,6 @@ extension _StoredAttribute {
         }
     }
 
-    /// Lazily yields CSS style key-value pairs from structured and/or plain-text style entries.
     public struct _StyleKeyValuePairs: Sequence, Sendable {
         @usableFromInline
         var entries: [Styles.Entry]
@@ -61,18 +61,16 @@ extension _StoredAttribute {
                     let entry = entries[entryIndex]
                     entryIndex &+= 1
 
-                    if entry.key.utf8.isEmpty {
-                        remaining = Substring(entry.value).utf8
-                    } else {
+                    guard entry.key.utf8.isEmpty else {
                         return (key: Substring(entry.key).utf8, value: Substring(entry.value).utf8)
                     }
+                    remaining = Substring(entry.value).utf8
                 }
             }
         }
     }
 }
 
-/// Parses the next semicolon-delimited `key:value` pair from a CSS declaration UTF-8 view.
 @inline(__always)
 @usableFromInline
 func _nextStylePair(from remaining: inout Substring.UTF8View) -> (key: Substring.UTF8View, value: Substring.UTF8View)? {
@@ -86,12 +84,10 @@ func _nextStylePair(from remaining: inout Substring.UTF8View) -> (key: Substring
         while cursor < utf8End {
             let byte = current[cursor]
 
-            // :
             if byte == 0x3A, colon == nil {
                 colon = cursor
             }
 
-            // ;
             if byte == 0x3B {
                 break
             }
@@ -119,8 +115,6 @@ func _nextStylePair(from remaining: inout Substring.UTF8View) -> (key: Substring
 }
 
 extension Substring.UTF8View {
-    /// Trims leading and trailing CSS ASCII whitespace:
-    /// space (0x20), tab (0x09), LF (0x0A), CR (0x0D), FF (0x0C).
     @inline(__always)
     @usableFromInline
     var _trimmedSpaces: Substring.UTF8View {

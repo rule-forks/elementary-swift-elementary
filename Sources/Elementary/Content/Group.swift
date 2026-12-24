@@ -1,11 +1,5 @@
-/// A container that groups content without adding a wrapper.
-///
-/// This type is useful when you want to return multiple sibling nodes from a single `some HTML`
-/// context without adding an extra wrapper element.
-///
-/// - Note: In Embedded mode, the content builder currently supports up to **6 direct child content values**
-///   in a single block (because variadic generics aren't available there yet). You can exceed
-///   that limit by nesting content inside one or more `Group` blocks.
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 public struct Group<Content> {
     public typealias Content = Content
 

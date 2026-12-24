@@ -1,4 +1,5 @@
-/// A result builder for building content components.
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 @resultBuilder public struct ContentBuilder {
     @inlinable
     public static func buildExpression<Content>(_ content: consuming Content) -> Content {
@@ -45,20 +46,14 @@
     }
 }
 
-/// A type that represents empty content.
 public struct EmptyContent: Sendable {
     @inlinable
     public init() {}
 }
 
-/// A type that represents text content in an HTML document.
-///
-/// The text will be escaped when rendered.
 public struct StringContent: Sendable {
-    /// The text content.
     public var text: String
 
-    /// Creates a new text content with the specified text.
     @inlinable
     public init(_ text: String) {
         self.text = text

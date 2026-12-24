@@ -1,6 +1,7 @@
-// meta tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.meta {
-    struct Name: Sendable, ExpressibleByStringLiteral {
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
+extension HTMLAttribute where Tag == HTMLTag.meta {
+    public struct Name: Sendable, ExpressibleByStringLiteral {
         let value: String
 
         init(value: String) {
@@ -17,23 +18,21 @@ public extension HTMLAttribute where Tag == HTMLTag.meta {
         public static let viewport = Name(value: "viewport")
     }
 
-    static func name(_ name: Name) -> Self {
+    public static func name(_ name: Name) -> Self {
         HTMLAttribute(name: "name", value: name.value)
     }
 
-    static func content(_ value: String) -> Self {
+    public static func content(_ value: String) -> Self {
         HTMLAttribute(name: "content", value: value)
     }
 
-    static func property(_ value: String) -> Self {
+    public static func property(_ value: String) -> Self {
         HTMLAttribute(name: "property", value: value)
     }
 }
 
-// link tag attributes
-// https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link
-public extension HTMLAttribute where Tag == HTMLTag.link {
-    struct As: Sendable, ExpressibleByStringLiteral {
+extension HTMLAttribute where Tag == HTMLTag.link {
+    public struct As: Sendable, ExpressibleByStringLiteral {
         let value: String
 
         init(value: String) {
@@ -59,15 +58,13 @@ public extension HTMLAttribute where Tag == HTMLTag.link {
         public static let author = As(value: "author")
     }
 
-    static func `as`(_ value: As) -> Self {
+    public static func `as`(_ value: As) -> Self {
         HTMLAttribute(name: "as", value: value.value)
     }
 }
 
-// button tag attributes
-// https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button
-public extension HTMLAttribute where Tag == HTMLTag.button {
-    struct ButtonType: Sendable {
+extension HTMLAttribute where Tag == HTMLTag.button {
+    public struct ButtonType: Sendable {
         let value: String
 
         public static let submit = ButtonType(value: "submit")
@@ -75,14 +72,13 @@ public extension HTMLAttribute where Tag == HTMLTag.button {
         public static let button = ButtonType(value: "button")
     }
 
-    static func type(_ value: ButtonType) -> Self {
+    public static func type(_ value: ButtonType) -> Self {
         HTMLAttribute(name: "type", value: value.value)
     }
 }
 
-// href attribute
-public extension HTMLTrait.Attributes {
-    protocol href {}
+extension HTMLTrait.Attributes {
+    public protocol href {}
 }
 
 extension HTMLTag.a: HTMLTrait.Attributes.href {}
@@ -90,15 +86,14 @@ extension HTMLTag.area: HTMLTrait.Attributes.href {}
 extension HTMLTag.base: HTMLTrait.Attributes.href {}
 extension HTMLTag.link: HTMLTrait.Attributes.href {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.href {
-    static func href(_ value: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.href {
+    public static func href(_ value: String) -> Self {
         HTMLAttribute(name: "href", value: value)
     }
 }
 
-// src attribute
-public extension HTMLTrait.Attributes {
-    protocol src {}
+extension HTMLTrait.Attributes {
+    public protocol src {}
 }
 
 extension HTMLTag.audio: HTMLTrait.Attributes.src {}
@@ -111,15 +106,14 @@ extension HTMLTag.source: HTMLTrait.Attributes.src {}
 extension HTMLTag.track: HTMLTrait.Attributes.src {}
 extension HTMLTag.video: HTMLTrait.Attributes.src {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.src {
-    static func src(_ url: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.src {
+    public static func src(_ url: String) -> Self {
         HTMLAttribute(name: "src", value: url)
     }
 }
 
-// target attribute
-public extension HTMLTrait.Attributes {
-    protocol target {}
+extension HTMLTrait.Attributes {
+    public protocol target {}
 }
 
 extension HTMLTag.a: HTMLTrait.Attributes.target {}
@@ -127,8 +121,8 @@ extension HTMLTag.area: HTMLTrait.Attributes.target {}
 extension HTMLTag.base: HTMLTrait.Attributes.target {}
 extension HTMLTag.form: HTMLTrait.Attributes.target {}
 
-public extension HTMLAttributeValue {
-    struct Target: ExpressibleByStringLiteral, RawRepresentable, Sendable {
+extension HTMLAttributeValue {
+    public struct Target: ExpressibleByStringLiteral, RawRepresentable, Sendable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -146,22 +140,21 @@ public extension HTMLAttributeValue {
     }
 }
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.target {
-    static func target(_ target: HTMLAttributeValue.Target) -> Self {
-        HTMLAttribute(name: "target", value: target.rawValue)
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.target {
+    public static func target(_ target: HTMLAttributeValue.Target) -> Self {
+        HTMLAttribute(name: "target", value: target)
     }
 }
 
-// charset attribute
-public extension HTMLTrait.Attributes {
-    protocol charset {}
+extension HTMLTrait.Attributes {
+    public protocol charset {}
 }
 
 extension HTMLTag.meta: HTMLTrait.Attributes.charset {}
 extension HTMLTag.script: HTMLTrait.Attributes.charset {}
 
-public extension HTMLAttributeValue {
-    struct CharacterSet: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension HTMLAttributeValue {
+    public struct CharacterSet: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -176,15 +169,14 @@ public extension HTMLAttributeValue {
     }
 }
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.charset {
-    static func charset(_ value: HTMLAttributeValue.CharacterSet) -> Self {
-        HTMLAttribute(name: "charset", value: value.rawValue)
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.charset {
+    public static func charset(_ value: HTMLAttributeValue.CharacterSet) -> Self {
+        HTMLAttribute(name: "charset", value: value)
     }
 }
 
-// rel attribute
-public extension HTMLTrait.Attributes {
-    protocol rel {}
+extension HTMLTrait.Attributes {
+    public protocol rel {}
 }
 
 extension HTMLTag.a: HTMLTrait.Attributes.rel {}
@@ -192,8 +184,8 @@ extension HTMLTag.area: HTMLTrait.Attributes.rel {}
 extension HTMLTag.link: HTMLTrait.Attributes.rel {}
 extension HTMLTag.form: HTMLTrait.Attributes.rel {}
 
-public extension HTMLAttributeValue {
-    struct Relationship: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension HTMLAttributeValue {
+    public struct Relationship: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -211,30 +203,28 @@ public extension HTMLAttributeValue {
     }
 }
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.rel {
-    static func rel(_ value: HTMLAttributeValue.Relationship) -> Self {
-        HTMLAttribute(name: "rel", value: value.rawValue)
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.rel {
+    public static func rel(_ value: HTMLAttributeValue.Relationship) -> Self {
+        HTMLAttribute(name: "rel", value: value)
     }
 }
 
-// required attribute
-public extension HTMLTrait.Attributes {
-    protocol required {}
+extension HTMLTrait.Attributes {
+    public protocol required {}
 }
 
 extension HTMLTag.input: HTMLTrait.Attributes.required {}
 extension HTMLTag.select: HTMLTrait.Attributes.required {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.required {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.required {
-    static var required: Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.required {
+    public static var required: Self {
         HTMLAttribute(name: "required", value: nil)
     }
 }
 
-// disabled attribute
-public extension HTMLTrait.Attributes {
-    protocol disabled {}
+extension HTMLTrait.Attributes {
+    public protocol disabled {}
 }
 
 extension HTMLTag.button: HTMLTrait.Attributes.disabled {}
@@ -245,15 +235,14 @@ extension HTMLTag.option: HTMLTrait.Attributes.disabled {}
 extension HTMLTag.select: HTMLTrait.Attributes.disabled {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.disabled {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.disabled {
-    static var disabled: Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.disabled {
+    public static var disabled: Self {
         HTMLAttribute(name: "disabled", value: nil)
     }
 }
 
-// autocomplete attribute
-public extension HTMLTrait.Attributes {
-    protocol autocomplete {}
+extension HTMLTrait.Attributes {
+    public protocol autocomplete {}
 }
 
 extension HTMLTag.form: HTMLTrait.Attributes.autocomplete {}
@@ -261,8 +250,8 @@ extension HTMLTag.input: HTMLTrait.Attributes.autocomplete {}
 extension HTMLTag.select: HTMLTrait.Attributes.autocomplete {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.autocomplete {}
 
-public extension HTMLAttributeValue {
-    struct AutoComplete: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension HTMLAttributeValue {
+    public struct AutoComplete: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -278,35 +267,33 @@ public extension HTMLAttributeValue {
     }
 }
 
-public extension HTMLAttribute where Tag == HTMLTag.img {
-    static func alt(_ value: String) -> Self {
+extension HTMLAttribute where Tag == HTMLTag.img {
+    public static func alt(_ value: String) -> Self {
         HTMLAttribute(name: "alt", value: value)
     }
 }
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.autocomplete {
-    static func autocomplete(_ value: HTMLAttributeValue.AutoComplete) -> Self {
-        HTMLAttribute(name: "autocomplete", value: value.rawValue)
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.autocomplete {
+    public static func autocomplete(_ value: HTMLAttributeValue.AutoComplete) -> Self {
+        HTMLAttribute(name: "autocomplete", value: value)
     }
 }
 
-// label attribute
-public extension HTMLTrait.Attributes {
-    protocol label {}
+extension HTMLTrait.Attributes {
+    public protocol label {}
 }
 
 extension HTMLTag.optgroup: HTMLTrait.Attributes.label {}
 extension HTMLTag.option: HTMLTrait.Attributes.label {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.label {
-    static func label(_ value: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.label {
+    public static func label(_ value: String) -> Self {
         HTMLAttribute(name: "label", value: value)
     }
 }
 
-// form attribute
-public extension HTMLTrait.Attributes {
-    protocol form {}
+extension HTMLTrait.Attributes {
+    public protocol form {}
 }
 
 extension HTMLTag.button: HTMLTrait.Attributes.form {}
@@ -317,15 +304,14 @@ extension HTMLTag.option: HTMLTrait.Attributes.form {}
 extension HTMLTag.select: HTMLTrait.Attributes.form {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.form {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.form {
-    static func form(_ id: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.form {
+    public static func form(_ id: String) -> Self {
         HTMLAttribute(name: "form", value: id)
     }
 }
 
-// name attribute (for basic string case, meta has its own typed name attribute)
-public extension HTMLTrait.Attributes {
-    protocol name {}
+extension HTMLTrait.Attributes {
+    public protocol name {}
 }
 
 extension HTMLTag.button: HTMLTrait.Attributes.name {}
@@ -337,22 +323,21 @@ extension HTMLTag.select: HTMLTrait.Attributes.name {}
 extension HTMLTag.slot: HTMLTrait.Attributes.name {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.name {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.name {
-    static func name(_ value: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.name {
+    public static func name(_ value: String) -> Self {
         HTMLAttribute(name: "name", value: value)
     }
 }
 
-// crossorigin attribute
-public extension HTMLTrait.Attributes {
-    protocol crossorigin {}
+extension HTMLTrait.Attributes {
+    public protocol crossorigin {}
 }
 
 extension HTMLTag.script: HTMLTrait.Attributes.crossorigin {}
 extension HTMLTag.link: HTMLTrait.Attributes.crossorigin {}
 
-public extension HTMLAttributeValue {
-    struct CrossOrigin: Sendable, Equatable {
+extension HTMLAttributeValue {
+    public struct CrossOrigin: Sendable, Equatable {
         let value: String
 
         public static var anonymous: Self { .init(value: "anonymous") }
@@ -360,36 +345,34 @@ public extension HTMLAttributeValue {
     }
 }
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.crossorigin {
-    static func crossorigin(_ type: HTMLAttributeValue.CrossOrigin) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.crossorigin {
+    public static func crossorigin(_ type: HTMLAttributeValue.CrossOrigin) -> Self {
         HTMLAttribute(name: "crossorigin", value: type.value)
     }
 }
 
-// integrity attribute
-public extension HTMLTrait.Attributes {
-    protocol integrity {}
+extension HTMLTrait.Attributes {
+    public protocol integrity {}
 }
 
 extension HTMLTag.script: HTMLTrait.Attributes.integrity {}
 extension HTMLTag.link: HTMLTrait.Attributes.integrity {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.integrity {
-    static func integrity(_ value: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.integrity {
+    public static func integrity(_ value: String) -> Self {
         HTMLAttribute(name: "integrity", value: value)
     }
 }
 
-// referrerpolicy attribute
-public extension HTMLTrait.Attributes {
-    protocol referrerpolicy {}
+extension HTMLTrait.Attributes {
+    public protocol referrerpolicy {}
 }
 
 extension HTMLTag.script: HTMLTrait.Attributes.referrerpolicy {}
 extension HTMLTag.link: HTMLTrait.Attributes.referrerpolicy {}
 
-public extension HTMLAttributeValue {
-    struct ReferrerPolicy: Sendable, Equatable {
+extension HTMLAttributeValue {
+    public struct ReferrerPolicy: Sendable, Equatable {
         let value: String
 
         public static var noReferrer: Self { .init(value: "no-referrer") }
@@ -403,15 +386,14 @@ public extension HTMLAttributeValue {
     }
 }
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.referrerpolicy {
-    static func referrerPolicy(_ type: HTMLAttributeValue.ReferrerPolicy) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.referrerpolicy {
+    public static func referrerPolicy(_ type: HTMLAttributeValue.ReferrerPolicy) -> Self {
         HTMLAttribute(name: "referrerpolicy", value: type.value)
     }
 }
 
-// width and height attributes
-public extension HTMLTrait.Attributes {
-    protocol dimensions {}
+extension HTMLTrait.Attributes {
+    public protocol dimensions {}
 }
 
 extension HTMLTag.canvas: HTMLTrait.Attributes.dimensions {}
@@ -422,30 +404,29 @@ extension HTMLTag.input: HTMLTrait.Attributes.dimensions {}
 extension HTMLTag.object: HTMLTrait.Attributes.dimensions {}
 extension HTMLTag.video: HTMLTrait.Attributes.dimensions {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.dimensions {
-    static func width(_ value: Int) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.dimensions {
+    public static func width(_ value: Int) -> Self {
         HTMLAttribute(name: "width", value: "\(value)")
     }
 
-    static func height(_ value: Int) -> Self {
+    public static func height(_ value: Int) -> Self {
         HTMLAttribute(name: "height", value: "\(value)")
     }
 }
 
-// form tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.form {
-    struct Method: Sendable, Equatable {
+extension HTMLAttribute where Tag == HTMLTag.form {
+    public struct Method: Sendable, Equatable {
         let value: String
 
         public static var get: Self { .init(value: "get") }
         public static var post: Self { .init(value: "post") }
     }
 
-    static func action(_ url: String) -> Self {
+    public static func action(_ url: String) -> Self {
         HTMLAttribute(name: "action", value: url)
     }
 
-    struct EncodingType: Sendable, Equatable {
+    public struct EncodingType: Sendable, Equatable {
         let value: String
 
         public static var urlEncoded: Self { .init(value: "application/x-www-form-urlencoded") }
@@ -453,22 +434,21 @@ public extension HTMLAttribute where Tag == HTMLTag.form {
         public static var textPlain: Self { .init(value: "text/plain") }
     }
 
-    static func method(_ method: Method) -> Self {
+    public static func method(_ method: Method) -> Self {
         HTMLAttribute(name: "method", value: method.value)
     }
 
-    static func enctype(_ type: EncodingType) -> Self {
+    public static func enctype(_ type: EncodingType) -> Self {
         HTMLAttribute(name: "enctype", value: type.value)
     }
 
-    static var novalidate: Self {
+    public static var novalidate: Self {
         HTMLAttribute(name: "novalidate", value: nil)
     }
 }
 
-// input tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.input {
-    struct InputType: Sendable, Equatable {
+extension HTMLAttribute where Tag == HTMLTag.input {
+    public struct InputType: Sendable, Equatable {
         let value: String
 
         public static var button: Self { .init(value: "button") }
@@ -495,7 +475,7 @@ public extension HTMLAttribute where Tag == HTMLTag.input {
         public static var week: Self { .init(value: "week") }
     }
 
-    struct Accept: Sendable, Equatable, ExpressibleByStringLiteral {
+    public struct Accept: Sendable, Equatable, ExpressibleByStringLiteral {
         let value: String
 
         public init(stringLiteral value: String) {
@@ -503,99 +483,91 @@ public extension HTMLAttribute where Tag == HTMLTag.input {
         }
     }
 
-    struct Step: Sendable, Equatable {
+    public struct Step: Sendable, Equatable {
         let value: String
 
         public static var any: Self { .init(value: "any") }
     }
 
-    static func type(_ type: InputType) -> Self {
+    public static func type(_ type: InputType) -> Self {
         HTMLAttribute(name: "type", value: type.value)
     }
 
-    static func value(_ value: String) -> Self {
+    public static func value(_ value: String) -> Self {
         HTMLAttribute(name: "value", value: value)
     }
 
-    static var checked: Self {
+    public static var checked: Self {
         HTMLAttribute(name: "checked", value: nil)
     }
 
-    static func accept(_ type: Accept) -> Self {
+    public static func accept(_ type: Accept) -> Self {
         HTMLAttribute(name: "accept", value: type.value)
     }
 
-    static func min(_ value: Int) -> Self {
+    public static func min(_ value: Int) -> Self {
         HTMLAttribute(name: "min", value: "\(value)")
     }
 
-    static func min(_ value: Double) -> Self {
+    public static func min(_ value: Double) -> Self {
         HTMLAttribute(name: "min", value: "\(value)")
     }
 
-    /// Sets the minimum value of a date, time or week input, e.g. `"2025-01-01"`.
-    static func min(_ value: String) -> Self {
+    public static func min(_ value: String) -> Self {
         HTMLAttribute(name: "min", value: value)
     }
 
-    static func max(_ value: Int) -> Self {
+    public static func max(_ value: Int) -> Self {
         HTMLAttribute(name: "max", value: "\(value)")
     }
 
-    static func max(_ value: Double) -> Self {
+    public static func max(_ value: Double) -> Self {
         HTMLAttribute(name: "max", value: "\(value)")
     }
 
-    /// Sets the maximum value of a date, time or week input, e.g. `"2025-12-31"`.
-    static func max(_ value: String) -> Self {
+    public static func max(_ value: String) -> Self {
         HTMLAttribute(name: "max", value: value)
     }
 
-    static func step(_ value: Int) -> Self {
+    public static func step(_ value: Int) -> Self {
         HTMLAttribute(name: "step", value: "\(value)")
     }
 
-    static func step(_ value: Double) -> Self {
+    public static func step(_ value: Double) -> Self {
         HTMLAttribute(name: "step", value: "\(value)")
     }
 
-    /// Sets the step to `any`, allowing any value in the input's range.
-    static func step(_ value: Step) -> Self {
+    public static func step(_ value: Step) -> Self {
         HTMLAttribute(name: "step", value: value.value)
     }
 
-    static func pattern(_ value: String) -> Self {
+    public static func pattern(_ value: String) -> Self {
         HTMLAttribute(name: "pattern", value: value)
     }
 
-    /// References the id of a `datalist` element providing suggested values.
-    static func list(_ id: String) -> Self {
+    public static func list(_ id: String) -> Self {
         HTMLAttribute(name: "list", value: id)
     }
 }
 
-// label tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.label {
-    static func `for`(_ id: String) -> Self {
+extension HTMLAttribute where Tag == HTMLTag.label {
+    public static func `for`(_ id: String) -> Self {
         HTMLAttribute(name: "for", value: id)
     }
 }
 
-// option tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.option {
-    static func value(_ value: String) -> Self {
+extension HTMLAttribute where Tag == HTMLTag.option {
+    public static func value(_ value: String) -> Self {
         HTMLAttribute(name: "value", value: value)
     }
 
-    static var selected: Self {
+    public static var selected: Self {
         HTMLAttribute(name: "selected", value: nil)
     }
 }
 
-// script tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.script {
-    // type
-    struct ScriptType: Sendable, ExpressibleByStringLiteral {
+extension HTMLAttribute where Tag == HTMLTag.script {
+    public struct ScriptType: Sendable, ExpressibleByStringLiteral {
         let value: String
 
         init(value: String) {
@@ -611,195 +583,183 @@ public extension HTMLAttribute where Tag == HTMLTag.script {
         public static var speculationrules: Self { .init(value: "speculationrules") }
     }
 
-    static func type(_ type: ScriptType) -> Self {
+    public static func type(_ type: ScriptType) -> Self {
         HTMLAttribute(name: "type", value: type.value)
     }
 
-    // async
-    static var async: Self {
+    public static var async: Self {
         HTMLAttribute(name: "async", value: nil)
     }
 
-    // defer
-    static var `defer`: Self {
+    public static var `defer`: Self {
         HTMLAttribute(name: "defer", value: nil)
     }
 
-    // nomodule
-    static var nomodule: Self {
+    public static var nomodule: Self {
         HTMLAttribute(name: "nomodule", value: nil)
     }
 }
 
-// placeholder attribute
-public extension HTMLTrait.Attributes {
-    protocol placeholder {}
+extension HTMLTrait.Attributes {
+    public protocol placeholder {}
 }
 
 extension HTMLTag.input: HTMLTrait.Attributes.placeholder {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.placeholder {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.placeholder {
-    static func placeholder(_ value: String) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.placeholder {
+    public static func placeholder(_ value: String) -> Self {
         HTMLAttribute(name: "placeholder", value: value)
     }
 }
 
-// readonly attribute
-public extension HTMLTrait.Attributes {
-    protocol readonly {}
+extension HTMLTrait.Attributes {
+    public protocol readonly {}
 }
 
 extension HTMLTag.input: HTMLTrait.Attributes.readonly {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.readonly {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.readonly {
-    static var readonly: Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.readonly {
+    public static var readonly: Self {
         HTMLAttribute(name: "readonly", value: nil)
     }
 }
 
-// multiple attribute
-public extension HTMLTrait.Attributes {
-    protocol multiple {}
+extension HTMLTrait.Attributes {
+    public protocol multiple {}
 }
 
 extension HTMLTag.input: HTMLTrait.Attributes.multiple {}
 extension HTMLTag.select: HTMLTrait.Attributes.multiple {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.multiple {
-    static var multiple: Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.multiple {
+    public static var multiple: Self {
         HTMLAttribute(name: "multiple", value: nil)
     }
 }
 
-// size attribute
-public extension HTMLTrait.Attributes {
-    protocol size {}
+extension HTMLTrait.Attributes {
+    public protocol size {}
 }
 
 extension HTMLTag.input: HTMLTrait.Attributes.size {}
 extension HTMLTag.select: HTMLTrait.Attributes.size {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.size {
-    static func size(_ value: Int) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.size {
+    public static func size(_ value: Int) -> Self {
         HTMLAttribute(name: "size", value: "\(value)")
     }
 }
 
-// minlength and maxlength attributes
-public extension HTMLTrait.Attributes {
-    protocol textLength {}
+extension HTMLTrait.Attributes {
+    public protocol textLength {}
 }
 
 extension HTMLTag.input: HTMLTrait.Attributes.textLength {}
 extension HTMLTag.textarea: HTMLTrait.Attributes.textLength {}
 
-public extension HTMLAttribute where Tag: HTMLTrait.Attributes.textLength {
-    static func minlength(_ value: Int) -> Self {
+extension HTMLAttribute where Tag: HTMLTrait.Attributes.textLength {
+    public static func minlength(_ value: Int) -> Self {
         HTMLAttribute(name: "minlength", value: "\(value)")
     }
 
-    static func maxlength(_ value: Int) -> Self {
+    public static func maxlength(_ value: Int) -> Self {
         HTMLAttribute(name: "maxlength", value: "\(value)")
     }
 }
 
-// textarea tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.textarea {
-    struct Wrap: Sendable, Equatable {
+extension HTMLAttribute where Tag == HTMLTag.textarea {
+    public struct Wrap: Sendable, Equatable {
         let value: String
 
         public static var hard: Self { .init(value: "hard") }
         public static var soft: Self { .init(value: "soft") }
     }
 
-    static func rows(_ value: Int) -> Self {
+    public static func rows(_ value: Int) -> Self {
         HTMLAttribute(name: "rows", value: "\(value)")
     }
 
-    static func cols(_ value: Int) -> Self {
+    public static func cols(_ value: Int) -> Self {
         HTMLAttribute(name: "cols", value: "\(value)")
     }
 
-    static func wrap(_ wrap: Wrap) -> Self {
+    public static func wrap(_ wrap: Wrap) -> Self {
         HTMLAttribute(name: "wrap", value: wrap.value)
     }
 }
 
-// meter tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.meter {
-    static func value(_ value: Int) -> Self {
+extension HTMLAttribute where Tag == HTMLTag.meter {
+    public static func value(_ value: Int) -> Self {
         HTMLAttribute(name: "value", value: "\(value)")
     }
 
-    static func value(_ value: Double) -> Self {
+    public static func value(_ value: Double) -> Self {
         HTMLAttribute(name: "value", value: "\(value)")
     }
 
-    static func min(_ value: Int) -> Self {
+    public static func min(_ value: Int) -> Self {
         HTMLAttribute(name: "min", value: "\(value)")
     }
 
-    static func min(_ value: Double) -> Self {
+    public static func min(_ value: Double) -> Self {
         HTMLAttribute(name: "min", value: "\(value)")
     }
 
-    static func max(_ value: Int) -> Self {
+    public static func max(_ value: Int) -> Self {
         HTMLAttribute(name: "max", value: "\(value)")
     }
 
-    static func max(_ value: Double) -> Self {
+    public static func max(_ value: Double) -> Self {
         HTMLAttribute(name: "max", value: "\(value)")
     }
 
-    static func low(_ value: Int) -> Self {
+    public static func low(_ value: Int) -> Self {
         HTMLAttribute(name: "low", value: "\(value)")
     }
 
-    static func low(_ value: Double) -> Self {
+    public static func low(_ value: Double) -> Self {
         HTMLAttribute(name: "low", value: "\(value)")
     }
 
-    static func high(_ value: Int) -> Self {
+    public static func high(_ value: Int) -> Self {
         HTMLAttribute(name: "high", value: "\(value)")
     }
 
-    static func high(_ value: Double) -> Self {
+    public static func high(_ value: Double) -> Self {
         HTMLAttribute(name: "high", value: "\(value)")
     }
 
-    static func optimum(_ value: Int) -> Self {
+    public static func optimum(_ value: Int) -> Self {
         HTMLAttribute(name: "optimum", value: "\(value)")
     }
 
-    static func optimum(_ value: Double) -> Self {
+    public static func optimum(_ value: Double) -> Self {
         HTMLAttribute(name: "optimum", value: "\(value)")
     }
 }
 
-// progress tag attributes
-public extension HTMLAttribute where Tag == HTMLTag.progress {
-    static func value(_ value: Int) -> Self {
+extension HTMLAttribute where Tag == HTMLTag.progress {
+    public static func value(_ value: Int) -> Self {
         HTMLAttribute(name: "value", value: "\(value)")
     }
 
-    static func value(_ value: Double) -> Self {
+    public static func value(_ value: Double) -> Self {
         HTMLAttribute(name: "value", value: "\(value)")
     }
 
-    static func max(_ value: Int) -> Self {
+    public static func max(_ value: Int) -> Self {
         HTMLAttribute(name: "max", value: "\(value)")
     }
 
-    static func max(_ value: Double) -> Self {
+    public static func max(_ value: Double) -> Self {
         HTMLAttribute(name: "max", value: "\(value)")
     }
 }
 
-// scope attribute
-public extension HTMLAttribute where Tag == HTMLTag.th {
-    struct Scope: Sendable, Equatable {
+extension HTMLAttribute where Tag == HTMLTag.th {
+    public struct Scope: Sendable, Equatable {
         let value: String
 
         public static var col: Self { .init(value: "col") }
@@ -808,7 +768,7 @@ public extension HTMLAttribute where Tag == HTMLTag.th {
         public static var rowgroup: Self { .init(value: "rowgroup") }
     }
 
-    static func scope(_ scope: Scope) -> Self {
+    public static func scope(_ scope: Scope) -> Self {
         HTMLAttribute(name: "scope", value: scope.value)
     }
 }

@@ -1,12 +1,10 @@
-/// A type that represents a markup tag.
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 public protocol MarkupTagDefinition: Sendable {
-    /// The name of the tag as it is rendered in a document.
     static var name: String { get }
 }
 
-/// A namespace for shared markup traits.
 public enum MarkupTrait {
-    /// A marker that indicates that a markup tag can have attributes.
     public protocol AllowsAttributes {}
 }
 

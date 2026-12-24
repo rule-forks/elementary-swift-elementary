@@ -1,11 +1,11 @@
-/// A namespace for typed SVG attribute values.
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 public enum SVGAttributeValue {}
 
-public extension SVGAttributeValue {
-    /// The XML namespace URI for SVG: `http://www.w3.org/2000/svg`.
-    static let xmlNamespace = "http://www.w3.org/2000/svg"
+extension SVGAttributeValue {
+    public static let xmlNamespace = "http://www.w3.org/2000/svg"
 
-    struct Length: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral, Sendable, Equatable {
+    public struct Length: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral, Sendable, Equatable {
         public let value: String
 
         public init(_ value: String) {
@@ -50,8 +50,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct Number: ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct Number: ExpressibleByIntegerLiteral, ExpressibleByFloatLiteral, Sendable, Equatable {
         public let value: String
 
         public init(_ value: Int) {
@@ -72,8 +72,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct Paint: ExpressibleByStringLiteral, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct Paint: ExpressibleByStringLiteral, Sendable, Equatable {
         public let value: String
 
         public init(_ value: String) {
@@ -88,8 +88,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct FillRule: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct FillRule: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -105,8 +105,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct LineCap: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct LineCap: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -123,8 +123,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct LineJoin: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct LineJoin: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -143,8 +143,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct CoordinateSystem: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct CoordinateSystem: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -160,8 +160,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct SpreadMethod: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct SpreadMethod: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -178,8 +178,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct MaskType: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct MaskType: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -195,8 +195,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct MarkerUnits: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct MarkerUnits: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -212,8 +212,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct Orient: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct Orient: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -229,8 +229,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct Target: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct Target: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -248,8 +248,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct TextPathMethod: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct TextPathMethod: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -265,8 +265,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct TextPathSpacing: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct TextPathSpacing: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public let rawValue: String
 
         public init(rawValue: String) {
@@ -282,8 +282,8 @@ public extension SVGAttributeValue {
     }
 }
 
-public extension SVGAttributeValue {
-    struct PreserveAspectRatio: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
+extension SVGAttributeValue {
+    public struct PreserveAspectRatio: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
         public struct MeetOrSlice: ExpressibleByStringLiteral, RawRepresentable, Sendable, Equatable {
             public let rawValue: String
 
@@ -323,7 +323,13 @@ public extension SVGAttributeValue {
 
         private static func alignment(_ alignment: String, _ meetOrSlice: MeetOrSlice?) -> Self {
             guard let meetOrSlice else { return .init(rawValue: alignment) }
-            return .init(rawValue: "\(alignment) \(meetOrSlice.rawValue)")
+            return meetOrSlice.after(alignment)
         }
+    }
+}
+
+extension SVGAttributeValue.PreserveAspectRatio.MeetOrSlice {
+    fileprivate func after(_ alignment: String) -> SVGAttributeValue.PreserveAspectRatio {
+        .init(rawValue: "\(alignment) \(rawValue)")
     }
 }

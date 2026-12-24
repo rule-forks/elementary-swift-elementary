@@ -1,3 +1,5 @@
+// Changed by rule.codes from elementary 0.9.0 (Apache License 2.0, LICENSE-APACHE).
+
 extension Never: MarkupContent {
     public typealias Tag = Never
     public typealias Body = Never
@@ -62,23 +64,23 @@ where V0: MarkupContent, V1: MarkupContent, V2: MarkupContent, V3: MarkupContent
 }
 
 #if !hasFeature(Embedded)
-@_unavailableInEmbedded
-extension AsyncContent: MarkupContent where Content: MarkupContent {
-    public typealias Tag = Content.Tag
-    public typealias Body = Never
-}
+    @_unavailableInEmbedded
+    extension AsyncContent: MarkupContent where Content: MarkupContent {
+        public typealias Tag = Content.Tag
+        public typealias Body = Never
+    }
 
-extension AsyncForEach: MarkupContent where Content: MarkupContent {
-    public typealias Body = Never
-}
+    extension AsyncForEach: MarkupContent where Content: MarkupContent {
+        public typealias Body = Never
+    }
 
-extension _ModifiedTaskLocal: MarkupContent where Content: MarkupContent {
-    public typealias Tag = Content.Tag
-    public typealias Body = Never
-}
+    extension _ModifiedTaskLocal: MarkupContent where Content: MarkupContent {
+        public typealias Tag = Content.Tag
+        public typealias Body = Never
+    }
 
-@available(iOS 17, *)
-extension _TupleContent: MarkupContent where repeat each Child: MarkupContent {
-    public typealias Body = Never
-}
+    @available(iOS 17, *)
+    extension _TupleContent: MarkupContent where repeat each Child: MarkupContent {
+        public typealias Body = Never
+    }
 #endif
