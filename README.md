@@ -40,16 +40,21 @@ Name the branch `main`: there are no version tags until rule.codes' packages hav
 
 No rule.codes package depends on this one.
 
-## What differs from elementary
+## How the output differs
 
-A browser reads the compact text of both the same way. A test that compares text can see these differences.
+A browser reads the compact text of both the same way. A test that compares text can see the differences listed below.
 
 An attribute whose value is empty is written as its name alone: `<img alt>` where elementary writes `<img alt="">`. HTML gives both the same empty value.
 
-- test `ElementaryTests.AttributeRenderingTests.testEscapesAttributeValues()`: `<` and `>` in an attribute value are written as `&lt;` and `&gt;`, as the HTML standard now writes them, so that a value cannot be read as a tag when a page is parsed twice. elementary leaves them as they are.
-
 The indented text of `renderFormatted()` is written in one pass, and whitespace is added only beside a block. So the first text or inline element of a block stays on the line of the block's tag, where elementary moves it to a line of its own once a block follows. Lines inside a text are not indented again, so the text in a `pre` stays as it was written; elementary indents it.
 
+The test `Tests/Same Input` gives both libraries the same pages from a stated seed (`rule codes fork input`) and compares the text of `render()`, `renderAsync()` and chunks of several sizes byte for byte.
+
+## What differs from elementary
+
+- input `an empty attribute value`: written as the name alone, the same value to a parser and shorter.
+- input `angle brackets in an attribute value`: written as `&lt;` and `&gt;`, as the HTML standard writes them.
+- test `ElementaryTests.AttributeRenderingTests.testEscapesAttributeValues()`: `<` and `>` in an attribute value are written as `&lt;` and `&gt;`, as the HTML standard now writes them, so that a value cannot be read as a tag when a page is parsed twice. elementary leaves them as they are.
 - test `ElementaryTests.FormatedRenderingTests.testFormatsAttributes()`: the first text stays beside the tag.
 - test `ElementaryTests.FormatedRenderingTests.testFormatsLineBreaks()`: the lines of a text are not indented.
 - test `ElementaryTests.FormatedRenderingTests.testFormatsMixed()`: the first text stays beside the tag.
